@@ -13,13 +13,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         VetClinic clinic = new VetClinic();
 
-        Vet w1 = new Vet("Jan", "Kowalski", "Chirurgia");
-        Vet w2 = new Vet("Anna", "Nowak", "Szczepienia");
-
-        clinic.addAnimal(new Animal("Fafik", AnimalSpecies.DOG));
-        clinic.addAnimal(new Animal("Puszek", AnimalSpecies.CAT));
-        clinic.addAnimal(new Animal("Artutek", AnimalSpecies.HAMSTER));
-        clinic.addAnimal(new Animal("Ćwik Maksiu", AnimalSpecies.PARROT));
+        initializeData(clinic);
 
         boolean running = true;
 
@@ -31,7 +25,10 @@ public class Main {
             System.out.println("4. Zmień status zwierzaka");
             System.out.println("5. Dodaj wizytę");
             System.out.println("6. Dodaj płatność dla zwierzaka");
-            System.out.println("7. Wyjście z programu");
+            System.out.println("7. Dodaj klienta");
+            System.out.println("8. Pokaż klientów");
+            System.out.println("9. Pokaż weterynarzy");
+            System.out.println("0. Wyjście z programu");
             System.out.print("Wybierz opcję: ");
 
             String option = scanner.nextLine();
@@ -60,7 +57,8 @@ public class Main {
                         }
                     }
 
-                    Animal newAnimal = new Animal(name, species);
+                    Client owner = chooseOwner(scanner, clinic);
+                    Animal newAnimal = new Animal(name, species, owner);
                     clinic.addAnimal(newAnimal);
                     System.out.println("Dodano zwierzaka: " + newAnimal);
                     break;
@@ -174,6 +172,29 @@ public class Main {
                     break;
 
                 case "7":
+                    System.out.print("Podaj imię klienta: ");
+                    String clientFirstName = scanner.nextLine();
+                    System.out.print("Podaj nazwisko klienta: ");
+                    String clientLastName = scanner.nextLine();
+                    System.out.print("Podaj numer telefonu: ");
+                    String phoneNumber = scanner.nextLine();
+
+                    Client newClient = new Client(clientFirstName, clientLastName, phoneNumber);
+                    clinic.addClient(newClient);
+                    System.out.println("Dodano klienta: " + newClient);
+                    break;
+
+                case "8":
+                    System.out.println("\nLista klientów:");
+                    clinic.showClients();
+                    break;
+
+                case "9":
+                    System.out.println("\nLista weterynarzy:");
+                    clinic.showVets();
+                    break;
+
+                case "0":
                     running = false;
                     System.out.println("Koniec programu. Do widzenia!");
                     break;
@@ -184,5 +205,40 @@ public class Main {
         }
 
         scanner.close();
+    }
+
+    private static Client chooseOwner(Scanner scanner, VetClinic clinic) {
+        Client owner = null;
+        while (owner == null) {
+            System.out.println("Wybierz właściciela:");
+            clinic.showClients();
+            System.out.print("Podaj ID właściciela: ");
+            try {
+                owner = clinic.findClientById(Integer.parseInt(scanner.nextLine()));
+                if (owner == null) {
+                    System.out.println("Nie ma klienta o takim ID, spróbuj ponownie.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("ID musi być liczbą, spróbuj ponownie.");
+            }
+        }
+        return owner;
+    }
+
+    private static void initializeData(VetClinic clinic) {
+        clinic.addVet(new Vet("Jan", "Kowalski", "Chirurgia"));
+        clinic.addVet(new Vet("Anna", "Nowak", "Szczepienia"));
+
+        Client client1 = new Client("Piotr", "Zieliński", "501200300");
+        Client client2 = new Client("Maria", "Wójcik", "602300400");
+        Client client3 = new Client("Tomasz", "Lewandowski", "703400500");
+        clinic.addClient(client1);
+        clinic.addClient(client2);
+        clinic.addClient(client3);
+
+        clinic.addAnimal(new Animal("Fafik", AnimalSpecies.DOG, client1));
+        clinic.addAnimal(new Animal("Puszek", AnimalSpecies.CAT, client1));
+        clinic.addAnimal(new Animal("Artutek", AnimalSpecies.HAMSTER, client2));
+        clinic.addAnimal(new Animal("Ćwik Maksiu", AnimalSpecies.PARROT, client3));
     }
 }

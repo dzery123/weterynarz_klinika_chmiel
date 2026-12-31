@@ -1,18 +1,16 @@
 package vet_clinic.model;
 
-public class Vet {
+public class Vet extends Person {
 
-    private String firstName;
-    private String lastName;
-    private String specialization;
+    private final String specialization;
 
     public Vet(String firstName, String lastName, String specialization) {
-        this.firstName = firstName;
-        this.lastName = lastName;
+        super(firstName, lastName);
         this.specialization = specialization;
     }
 
-    public String getFullInfo() {
-        return firstName + " " + lastName + " (" + specialization + ")";
+    @Override
+    protected String getDetails() {
+        return "specjalizacja: " + specialization;
     }
 }

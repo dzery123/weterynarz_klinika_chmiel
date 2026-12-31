@@ -9,26 +9,20 @@ public class Animal {
 
     private String name;
     private AnimalSpecies species;
+    private Client owner;
     private AnimalStatus status;
     private List<Payment> payments;
 
-    public Animal(String name, AnimalSpecies species) {
+    public Animal(String name, AnimalSpecies species, Client owner) {
         this.name = name;
         this.species = species;
+        this.owner = owner;
         this.status = AnimalStatus.ADMITTED;
         this.payments = new ArrayList<>();
     }
 
     public String getName() {
         return name;
-    }
-
-    public AnimalSpecies getSpecies() {
-        return species;
-    }
-
-    public AnimalStatus getStatus() {
-        return status;
     }
 
     public void setStatus(AnimalStatus status) {
@@ -45,6 +39,6 @@ public class Animal {
 
     @Override
     public String toString() {
-        return name + " (" + species + ") - " + status;
+        return name + " (" + species + ", właściciel: " + owner.getFullName() + ") - " + status;
     }
 }

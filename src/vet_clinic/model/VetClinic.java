@@ -6,6 +6,8 @@ import java.util.List;
 public class VetClinic {
     private List<Animal> patients = new ArrayList<>();
     private List<Visit> visits = new ArrayList<>();
+    private List<Client> clients = new ArrayList<>();
+    private List<Vet> vets = new ArrayList<>();
 
     public void addAnimal(Animal animal) {
         patients.add(animal);
@@ -24,6 +26,23 @@ public class VetClinic {
         return null;
     }
 
+    public void addClient(Client client) {
+        clients.add(client);
+    }
+
+    public void addVet(Vet vet) {
+        vets.add(vet);
+    }
+
+    public Client findClientById(int id) {
+        for (Client client : clients) {
+            if (client.getId() == id) {
+                return client;
+            }
+        }
+        return null;
+    }
+
     public void addVisit(Visit visit) {
         visits.add(visit);
     }
@@ -33,9 +52,20 @@ public class VetClinic {
     }
 
     public void showPatients() {
-        patients.forEach(animal ->
-                System.out.println(animal.getName() + " (" + animal.getSpecies() + ", status: " + animal.getStatus() + ")")
-        );
+        patients.forEach(System.out::println);
+    }
+
+    public void showClients() {
+        showPeople(clients);
+    }
+
+    public void showVets() {
+        showPeople(vets);
+    }
+
+    // Jedna metoda dla klientów i weterynarzy - działa dzięki wspólnej klasie Person
+    private void showPeople(List<? extends Person> people) {
+        people.forEach(System.out::println);
     }
 
     public void showVisits() {
