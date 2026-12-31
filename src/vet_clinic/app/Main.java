@@ -10,6 +10,7 @@ import java.util.Scanner;
 
 public class Main {
     private static final String SEPARATOR = "=".repeat(40);
+    private static final double MAX_AMOUNT = 100000;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -114,14 +115,7 @@ public class Main {
                     if (visitPatient != null) {
                         System.out.print("Podaj opis wizyty: ");
                         String description = scanner.nextLine();
-                        System.out.print("Podaj cenę wizyty: ");
-                        double price;
-                        try {
-                            price = Double.parseDouble(scanner.nextLine());
-                        } catch (NumberFormatException e) {
-                            System.out.println("Niepoprawna cena. Operacja przerwana.");
-                            break;
-                        }
+                        double price = readAmount(scanner, "Podaj cenę wizyty: ");
 
                         Visit newVisit = new Visit(LocalDate.now(), description, visitPatient, price);
                         clinic.addVisit(newVisit);
@@ -137,14 +131,7 @@ public class Main {
                     String nameForPayment = scanner.nextLine();
                     Animal paymentPatient = clinic.findByName(nameForPayment);
                     if (paymentPatient != null) {
-                        System.out.print("Podaj kwotę płatności: ");
-                        double amount;
-                        try {
-                            amount = Double.parseDouble(scanner.nextLine());
-                        } catch (NumberFormatException e) {
-                            System.out.println("Niepoprawna kwota. Operacja przerwana.");
-                            break;
-                        }
+                        double amount = readAmount(scanner, "Podaj kwotę płatności: ");
                         System.out.println("Wybierz rodzaj płatności:");
                         System.out.println("[1] Gotówka");
                         System.out.println("[2] BLIK");
@@ -231,6 +218,21 @@ public class Main {
         System.out.println(SEPARATOR);
         System.out.println("  " + title);
         System.out.println(SEPARATOR);
+    }
+
+    private static double readAmount(Scanner scanner, String message) {
+        while (true) {
+            System.out.print(message);
+            try {
+                double amount = Double.parseDouble(scanner.nextLine().replace(',', '.'));
+                if (amount > 0 && amount <= MAX_AMOUNT) {
+                    return amount;
+                }
+                System.out.printf("Kwota musi być większa od 0 i nie większa niż %.0f zł.%n", MAX_AMOUNT);
+            } catch (NumberFormatException e) {
+                System.out.println("Kwota musi być liczbą, np. 49,99.");
+            }
+        }
     }
 
     private static Client chooseOwner(Scanner scanner, VetClinic clinic) {
