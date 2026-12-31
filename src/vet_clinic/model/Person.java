@@ -22,11 +22,10 @@ public abstract class Person {
         return firstName + " " + lastName;
     }
 
-    // Każda klasa potomna sama decyduje, co o sobie wypisać
     protected abstract String getDetails();
 
     @Override
     public String toString() {
-        return "[" + id + "] " + getFullName() + " - " + getDetails();
+        return "[" + id + "] " + getFullName() + " | " + getDetails();
     }
 }

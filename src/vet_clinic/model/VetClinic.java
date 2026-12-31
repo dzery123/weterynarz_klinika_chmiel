@@ -63,7 +63,6 @@ public class VetClinic {
         showPeople(vets);
     }
 
-    // Jedna metoda dla klientów i weterynarzy - działa dzięki wspólnej klasie Person
     private void showPeople(List<? extends Person> people) {
         people.forEach(System.out::println);
     }

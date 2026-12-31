@@ -9,6 +9,8 @@ import java.time.LocalDate;
 import java.util.Scanner;
 
 public class Main {
+    private static final String SEPARATOR = "=".repeat(40);
+
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         VetClinic clinic = new VetClinic();
@@ -18,23 +20,14 @@ public class Main {
         boolean running = true;
 
         while (running) {
-            System.out.println("\n=== MENU KLINIKI ===");
-            System.out.println("1. Dodaj nowego zwierzaka");
-            System.out.println("2. Pokaż wszystkich pacjentów");
-            System.out.println("3. Usuń zwierzaka");
-            System.out.println("4. Zmień status zwierzaka");
-            System.out.println("5. Dodaj wizytę");
-            System.out.println("6. Dodaj płatność dla zwierzaka");
-            System.out.println("7. Dodaj klienta");
-            System.out.println("8. Pokaż klientów");
-            System.out.println("9. Pokaż weterynarzy");
-            System.out.println("0. Wyjście z programu");
+            showMenu();
             System.out.print("Wybierz opcję: ");
 
             String option = scanner.nextLine();
 
             switch (option) {
                 case "1":
+                    printHeader("NOWY ZWIERZAK");
                     System.out.print("Podaj imię zwierzaka: ");
                     String name = scanner.nextLine();
 
@@ -64,11 +57,12 @@ public class Main {
                     break;
 
                 case "2":
-                    System.out.println("\nLista pacjentów:");
+                    printHeader("LISTA PACJENTÓW");
                     clinic.showPatients();
                     break;
 
                 case "3":
+                    printHeader("USUWANIE ZWIERZAKA");
                     System.out.print("Podaj imię zwierzaka do usunięcia: ");
                     String nameToRemove = scanner.nextLine();
                     Animal animalToRemove = clinic.findByName(nameToRemove);
@@ -81,6 +75,7 @@ public class Main {
                     break;
 
                 case "4":
+                    printHeader("ZMIANA STATUSU");
                     System.out.print("Podaj imię zwierzaka do zmiany statusu: ");
                     String nameForStatus = scanner.nextLine();
                     Animal animalForStatus = clinic.findByName(nameForStatus);
@@ -90,6 +85,7 @@ public class Main {
                         System.out.println("[2] W trakcie leczenia");
                         System.out.println("[3] W zabiegu");
                         System.out.println("[4] Wypisany");
+                        System.out.print("Twój wybór: ");
                         String statusInput = scanner.nextLine();
                         AnimalStatus status = switch (statusInput) {
                             case "1" -> AnimalStatus.ADMITTED;
@@ -111,6 +107,7 @@ public class Main {
                     break;
 
                 case "5":
+                    printHeader("NOWA WIZYTA");
                     System.out.print("Podaj imię zwierzaka do dodania wizyty: ");
                     String nameForVisit = scanner.nextLine();
                     Animal visitPatient = clinic.findByName(nameForVisit);
@@ -135,6 +132,7 @@ public class Main {
                     break;
 
                 case "6":
+                    printHeader("NOWA PŁATNOŚĆ");
                     System.out.print("Podaj imię zwierzaka do dodania płatności: ");
                     String nameForPayment = scanner.nextLine();
                     Animal paymentPatient = clinic.findByName(nameForPayment);
@@ -151,6 +149,7 @@ public class Main {
                         System.out.println("[1] Gotówka");
                         System.out.println("[2] BLIK");
                         System.out.println("[3] Karta");
+                        System.out.print("Twój wybór: ");
                         String typeInput = scanner.nextLine();
                         PaymentType type = switch (typeInput) {
                             case "1" -> PaymentType.CASH;
@@ -172,6 +171,7 @@ public class Main {
                     break;
 
                 case "7":
+                    printHeader("NOWY KLIENT");
                     System.out.print("Podaj imię klienta: ");
                     String clientFirstName = scanner.nextLine();
                     System.out.print("Podaj nazwisko klienta: ");
@@ -185,12 +185,12 @@ public class Main {
                     break;
 
                 case "8":
-                    System.out.println("\nLista klientów:");
+                    printHeader("LISTA KLIENTÓW");
                     clinic.showClients();
                     break;
 
                 case "9":
-                    System.out.println("\nLista weterynarzy:");
+                    printHeader("LISTA WETERYNARZY");
                     clinic.showVets();
                     break;
 
@@ -205,6 +205,32 @@ public class Main {
         }
 
         scanner.close();
+    }
+
+    private static void showMenu() {
+        printHeader("KLINIKA WETERYNARYJNA");
+        System.out.println("Zwierzaki");
+        System.out.println("  1. Dodaj nowego zwierzaka");
+        System.out.println("  2. Pokaż wszystkich pacjentów");
+        System.out.println("  3. Usuń zwierzaka");
+        System.out.println("  4. Zmień status zwierzaka");
+        System.out.println("Wizyty i płatności");
+        System.out.println("  5. Dodaj wizytę");
+        System.out.println("  6. Dodaj płatność dla zwierzaka");
+        System.out.println("Klienci i weterynarze");
+        System.out.println("  7. Dodaj klienta");
+        System.out.println("  8. Pokaż klientów");
+        System.out.println("  9. Pokaż weterynarzy");
+        System.out.println();
+        System.out.println("  0. Wyjście z programu");
+        System.out.println(SEPARATOR);
+    }
+
+    private static void printHeader(String title) {
+        System.out.println();
+        System.out.println(SEPARATOR);
+        System.out.println("  " + title);
+        System.out.println(SEPARATOR);
     }
 
     private static Client chooseOwner(Scanner scanner, VetClinic clinic) {

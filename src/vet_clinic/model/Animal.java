@@ -39,6 +39,6 @@ public class Animal {
 
     @Override
     public String toString() {
-        return name + " (" + species + ", właściciel: " + owner.getFullName() + ") - " + status;
+        return name + " | " + species + " | właściciel: " + owner.getFullName() + " | status: " + status;
     }
 }

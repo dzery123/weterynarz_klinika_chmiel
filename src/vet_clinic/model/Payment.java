@@ -19,6 +19,6 @@ public class Payment {
 
     @Override
     public String toString() {
-        return amount + " zł - " + type;
+        return String.format("%.2f zł | %s", amount, type);
     }
 }
